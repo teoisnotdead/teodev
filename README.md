@@ -1,36 +1,32 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# teodev.cl
 
-## Getting Started
+Alfredo Saavedra's personal blog, in Spanish. Built with [Astro](https://astro.build), Tailwind and TypeScript.
 
-First, run the development server:
-
-```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+```sh
+pnpm install
+pnpm dev       # http://localhost:4321
+pnpm build     # writes the site to dist/ and builds the search index
+pnpm preview   # serves what was built
+pnpm check     # types, inside .astro files too
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Search uses [Pagefind](https://pagefind.app), which reads the built site. With `pnpm dev`, it searches the last build.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## Writing a post
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+One file in `src/content/posts/`. The file name is the address: `mi-articulo.md` becomes `/posts/mi-articulo/`.
 
-## Learn More
+```md
+---
+title: Mi artículo
+description: Una línea que se ve en la lista.
+date: 2026-12-31
+---
 
-To learn more about Next.js, take a look at the following resources:
+El texto, en Markdown.
+```
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+With the `.mdx` extension it can include videos: see `src/content/examples/trabajar-con-ia-a-fines-de-2026.mdx`.
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+What is in `src/content/examples/` is filler and never reaches production. `<Placeholder>` marks what is still to be
+written: if any is left, the production build stops.

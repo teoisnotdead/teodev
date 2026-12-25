@@ -1,0 +1,45 @@
+---
+import { site } from '@/data/site.ts';
+import SearchIcon from './SearchIcon.astro';
+
+const path = Astro.url.pathname;
+const links = [
+  { url: '/', label: 'Blog', active: path === '/' || path.startsWith('/posts/'), className: 'max-sm:hidden' },
+  { url: '/links/', label: 'Enlaces', active: path === '/links/' },
+  { url: '/about/', label: 'Sobre mí', active: path === '/about/' },
+];
+const searching = path === '/search/';
+const [name, lastName] = site.name.split(' ');
+---
+
+<header class="mx-auto flex max-w-170 flex-wrap items-center justify-between gap-x-2 gap-y-1 py-4.5">
+  <a href="/" aria-label={`${site.name}, inicio`} class="flex min-h-11 items-center gap-2 text-ink no-underline sm:gap-2.75">
+    <svg aria-hidden="true" viewBox="0 0 196 108" fill="none" stroke="var(--accent)" stroke-width="16" stroke-linecap="round" stroke-linejoin="round" class="h-5.5 w-10 flex-none sm:h-6.5 sm:w-11.75">
+      <path d="M36 12C33 38 28 64 32 82C35 95 48 94 56 87"></path><path d="M10 43C24 41 42 39 58 36"></path><path d="M79 69C95 69 111 63 108 51C105 38 86 40 79 55C71 74 80 95 97 95C106 95 113 91 118 86"></path><path d="M163 44C145 40 134 55 135 72C137 92 157 99 171 87C185 74 182 48 164 43C159 42 154 43 150 45"></path>
+    </svg>
+    <span class="font-heading text-base leading-[1.04] font-medium tracking-[-0.025em] sm:text-[22px]"><span class="max-sm:block">{name}</span>{' '}<span class="max-sm:block">{lastName}</span></span>
+  </a>
+  <nav aria-label="Principal" class="flex items-center gap-2.5 text-[15px] sm:gap-4.5 sm:text-base">
+    {links.map(({ url, label, active, className }) => (
+      <a href={url} aria-current={active ? 'page' : undefined} class:list={['py-2.5 text-ink underline-offset-[6px] hover:text-accent', active ? 'decoration-accent decoration-2' : 'no-underline', className]}>{label}</a>
+    ))}
+    <div class="-mr-2 flex sm:-mr-2.5 sm:-ml-2">
+      <a href="/search/" aria-label="Buscar" aria-current={searching ? 'page' : undefined} class:list={['flex h-11 w-9 sm:w-10 items-center justify-center hover:text-accent', searching ? 'text-accent' : 'text-ink']}><SearchIcon /></a>
+      <button type="button" id="theme-toggle" aria-label="Cambiar entre modo claro y oscuro" class="flex h-11 w-9 sm:w-10 items-center justify-center hover:text-accent">
+        <svg aria-hidden="true" width="20" height="20" viewBox="0 0 20 20"><circle cx="10" cy="10" r="8" fill="none" stroke="currentColor" stroke-width="1.8"></circle><path d="M10 2a8 8 0 0 1 0 16z" fill="currentColor"></path></svg>
+      </button>
+    </div>
+  </nav>
+</header>
+
+<script>
+  document.getElementById('theme-toggle')?.addEventListener('click', () => {
+    const theme = document.documentElement.dataset['theme'] === 'dark' ? 'light' : 'dark';
+    document.documentElement.dataset['theme'] = theme;
+    try {
+      localStorage.setItem('theme', theme);
+    } catch {
+      // Without storage, the theme lasts only for this page.
+    }
+  });
+</script>

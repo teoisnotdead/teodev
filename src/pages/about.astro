@@ -1,0 +1,62 @@
+---
+import LinkList from '@/components/LinkList.astro';
+import Placeholder from '@/components/Placeholder.astro';
+import Intro from '@/components/Intro.astro';
+import { projects } from '@/data/projects.ts';
+import { contact } from '@/data/site.ts';
+import Base from '@/layouts/Base.astro';
+---
+
+<Base title="Sobre mí" description="Soy Alfredo Saavedra, o Teo. Desarrollador, DJ y dueño de este blog.">
+  <div class="flex flex-col gap-11">
+    <Intro title="Sobre mí">
+      <p>Soy Alfredo Saavedra. También me vas a encontrar como Teo: de ahí viene teodev. Soy desarrollador y hoy trabajo en Accenture.</p>
+    </Intro>
+
+    <Placeholder><p>Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat.</p></Placeholder>
+
+    <section class="flex flex-col gap-3">
+      <h2>De qué escribo</h2>
+      <p class="text-pretty">De tecnología en general y, sobre todo, de inteligencia artificial: cómo es trabajar con ella, qué herramientas uso y qué cambió en los últimos años. A veces publico cosas que hice con IA, o páginas y herramientas que encontré y valen la pena.</p>
+    </section>
+
+    <section class="flex flex-col gap-3">
+      <h2>En qué estoy ahora</h2>
+      <Placeholder><p>Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore.</p></Placeholder>
+    </section>
+
+    <LinkList title="Lo que he construido" items={projects} />
+
+    <section class="flex flex-col gap-4">
+      <h2>Fuera del código</h2>
+      <div class="flex flex-wrap gap-x-7 gap-y-8">
+        <div class="flex min-w-0 flex-[1_1_260px] flex-col gap-2">
+          <div class="mb-1.5 flex aspect-4/3 items-center justify-center rounded-[20px] bg-panel">
+            <svg role="img" aria-label="7/T, el ícono del sitio" viewBox="0 0 104 104" height="112" width="112" fill="none" stroke="var(--accent)" stroke-width="13" stroke-linecap="round" stroke-linejoin="round"><path d="M13 36C11 25 17 20 27 22C48 25 70 24 92 17"></path><path d="M65 23C62 47 45 62 42 93"></path></svg>
+          </div>
+          <h3>DJ730</h3>
+          <p>También soy DJ. El 730 es «teo» escrito con números, y de ahí sale el ícono de este sitio.</p>
+          <Placeholder><p>Lorem ipsum dolor sit amet, consectetur adipiscing elit.</p></Placeholder>
+          <p><a href="https://www.youtube.com/@teo730">Mi canal de YouTube</a></p>
+        </div>
+        <div class="flex min-w-0 flex-[1_1_260px] flex-col gap-2">
+          <Placeholder><div class="mb-1.5 flex aspect-4/3 items-center justify-center rounded-[20px] border-2 border-dashed border-line bg-panel p-4 text-base text-soft">Foto de Kuky</div></Placeholder>
+          <h3>Kuky</h3>
+          <p>Mi perrita. Salimos todos los días.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="flex flex-col gap-3">
+      <h2>Dónde encontrarme</h2>
+      <dl class="flex flex-col gap-2">
+        {contact.map(({ network, label, url }) => (
+          <div class="flex gap-4">
+            <dt class="flex-[0_0_88px] text-soft">{network}</dt>
+            <dd class="min-w-0 wrap-anywhere"><a href={url}>{label}</a></dd>
+          </div>
+        ))}
+      </dl>
+    </section>
+  </div>
+</Base>

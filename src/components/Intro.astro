@@ -1,0 +1,16 @@
+---
+import { Image } from 'astro:assets';
+import photo from '@/assets/alfredo.webp';
+
+interface Props {
+  title: string;
+}
+---
+
+<section class="flex flex-wrap items-center gap-x-8 gap-y-5">
+  <Image src={photo} alt="Alfredo Saavedra, sonriendo, con una camisa oscura de flores rojas" width={200} height={200} densities={[1, 2, 3]} fit="cover" loading="eager" fetchpriority="high" class="size-38 flex-none rounded-full object-cover sm:size-50" />
+  <div class="flex min-w-0 flex-[1_1_300px] flex-col gap-2.5 text-[17px] leading-[1.55]">
+    <h1 class="text-[28px] leading-[1.2] tracking-[-0.025em]">{Astro.props.title}</h1>
+    <slot />
+  </div>
+</section>

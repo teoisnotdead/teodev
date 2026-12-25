@@ -1,0 +1,28 @@
+---
+import type { GetStaticPaths } from 'astro';
+import { render } from 'astro:content';
+import Base from '@/layouts/Base.astro';
+import { longDate, getPosts, readingMinutes, titleTransition, type Post } from '@/lib/posts.ts';
+
+export const getStaticPaths = (async () =>
+  (await getPosts()).map((post) => ({ params: { slug: post.id }, props: { post } }))) satisfies GetStaticPaths;
+
+interface Props {
+  post: Post;
+}
+const { post } = Astro.props;
+const { title, description, date } = post.data;
+const { Content } = await render(post);
+const minutes = readingMinutes(post);
+---
+
+<Base title={title} description={description} published={date}>
+  <article data-pagefind-body>
+    <div class="mb-9 flex flex-col gap-3.5">
+      <h1 class="w-fit text-[clamp(36px,4.4vw,54px)] leading-[1.08]" style={{ viewTransitionName: titleTransition(post) }}>{title}</h1>
+      <p class="text-base text-soft" data-pagefind-ignore><time datetime={date.toISOString().slice(0, 10)} data-pagefind-meta="date">{longDate(date)}</time>, {minutes} {minutes === 1 ? 'minuto' : 'minutos'} de lectura</p>
+    </div>
+    <div class="prose"><Content /></div>
+  </article>
+  <p class="mt-10"><a href="/">Volver al blog</a></p>
+</Base>

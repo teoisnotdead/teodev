@@ -1,0 +1,21 @@
+---
+import type { LinkItem } from '@/data/links.ts';
+
+interface Props {
+  title: string;
+  items: LinkItem[];
+}
+const { title, items } = Astro.props;
+---
+
+<section class="flex flex-col gap-4">
+  <h2>{title}</h2>
+  <ul>
+    {items.map(({ name, url, description }) => (
+      <li class="flex flex-col gap-0.5 border-t border-line py-3.5">
+        <h3>{url ? <a href={url}>{name}</a> : name}</h3>
+        <p class="text-base leading-normal text-soft">{description}</p>
+      </li>
+    ))}
+  </ul>
+</section>

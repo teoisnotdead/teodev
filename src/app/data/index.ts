@@ -1,6 +1,0 @@
-export { menuItem } from './menu-item'
-export { fields } from './contact-form'
-export { EXPERIENCES } from './experience'
-export { PROJECTS } from './projects'
-export { SOCIALS } from './socials'
-export { TECHNOLOGIES } from './technologies'

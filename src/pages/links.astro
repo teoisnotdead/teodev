@@ -1,0 +1,18 @@
+---
+import LinkList from '@/components/LinkList.astro';
+import { tools, pages } from '@/data/links.ts';
+import Base from '@/layouts/Base.astro';
+
+const description = 'Herramientas que uso y páginas que valen la pena.';
+---
+
+<Base title="Enlaces" description={description}>
+  <div class="flex flex-col gap-13">
+    <div class="flex flex-col gap-4">
+      <h1>Enlaces</h1>
+      <p class="text-xl leading-normal text-pretty">{description}</p>
+    </div>
+    <LinkList title="Herramientas" items={tools} />
+    <LinkList title="Páginas" items={pages} />
+  </div>
+</Base>

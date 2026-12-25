@@ -1,0 +1,23 @@
+---
+import PostList from '@/components/PostList.astro';
+import Intro from '@/components/Intro.astro';
+import SocialLinks from '@/components/SocialLinks.astro';
+import Base from '@/layouts/Base.astro';
+import { HOME_LIMIT, getPosts } from '@/lib/posts.ts';
+
+const posts = await getPosts();
+---
+
+<Base>
+  <div class="flex flex-col gap-15">
+    <Intro title="Soy Alfredo, o Teo">
+      <p class="text-pretty">Escribo sobre tecnología, sobre todo de cómo es trabajar con IA. Aquí comparto lo que aprendo, lo que construyo y las herramientas que encuentro. Hoy trabajo en Accenture. <a href="/about/" class="whitespace-nowrap">Más sobre mí</a></p>
+      <SocialLinks />
+    </Intro>
+    <section class="flex flex-col gap-4">
+      <h2>Artículos</h2>
+      {posts.length > 0 ? <PostList posts={posts.slice(0, HOME_LIMIT)} /> : <p class="text-soft">Todavía no hay artículos. Vuelve pronto.</p>}
+      {posts.length > HOME_LIMIT && <p><a href="/posts/">Ver los {posts.length} artículos</a></p>}
+    </section>
+  </div>
+</Base>

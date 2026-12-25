@@ -1,0 +1,42 @@
+---
+import SearchIcon from '@/components/SearchIcon.astro';
+import Base from '@/layouts/Base.astro';
+---
+
+<Base title="Buscar" description="Busca en todos los artículos." noindex>
+  <div class="flex flex-col gap-8">
+    <div class="flex flex-col gap-5">
+      <h1>Buscar</h1>
+      <form id="search-form" role="search" action="/search/" class="flex h-14 items-center gap-3 rounded-2xl border-2 border-line pr-2 pl-4 text-soft focus-within:border-accent">
+        <SearchIcon />
+        <input id="query" name="q" type="search" aria-label="Buscar en los artículos" placeholder="Por ejemplo: agentes" autocomplete="off" spellcheck="false" autofocus class="h-full min-w-0 flex-1 text-ink outline-none placeholder:text-soft [&::-webkit-search-cancel-button]:hidden" />
+        <button type="button" id="clear" hidden class="h-10 px-3 text-base text-soft hover:text-ink">Borrar</button>
+      </form>
+      <p id="status" role="status" class="min-h-[1.6em] text-base text-soft"></p>
+      <noscript><p>El buscador necesita JavaScript. También puedes ver <a href="/posts/">todos los artículos</a>.</p></noscript>
+    </div>
+    <ul id="results"></ul>
+    <p id="more" hidden><button type="button" class="py-2 text-accent underline underline-offset-3 hover:text-ink">Mostrar más</button></p>
+  </div>
+</Base>
+
+<template id="result-template">
+  <li class="flex flex-col gap-1 border-t border-line py-4.5">
+    <div class="flex flex-wrap items-baseline justify-between gap-x-6">
+      <h2 class="flex-[1_1_300px] text-[19px] leading-[1.35] tracking-[-0.015em]"><a class="title-link"></a></h2>
+      <span data-date class="text-[15px] text-soft"></span>
+    </div>
+    <p data-excerpt class="text-base leading-normal text-soft"></p>
+    <ul data-sections class="flex flex-col gap-2 border-l-2 border-line pl-4 not-empty:mt-2"></ul>
+  </li>
+</template>
+<template id="section-template">
+  <li class="text-base leading-normal">
+    <a></a>
+    <p data-excerpt class="text-soft"></p>
+  </li>
+</template>
+
+<script>
+  import '@/scripts/search.ts';
+</script>

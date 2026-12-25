@@ -1,0 +1,10 @@
+---
+import { contact } from '@/data/site.ts';
+import Icon from './Icon.astro';
+---
+
+<div class="-mx-3 flex gap-1">
+  {contact.map(({ network, url }) => (
+    <a href={url} aria-label={network} class="flex size-11 items-center justify-center text-ink hover:text-accent"><Icon name={network} /></a>
+  ))}
+</div>
