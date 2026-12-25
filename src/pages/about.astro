@@ -1,4 +1,7 @@
 ---
+import { Image } from 'astro:assets';
+import Dj730Logo from '@/assets/dj730.svg';
+import kuky from '@/assets/kuky.webp';
 import LinkList from '@/components/LinkList.astro';
 import Placeholder from '@/components/Placeholder.astro';
 import Intro from '@/components/Intro.astro';
@@ -31,16 +34,16 @@ import Base from '@/layouts/Base.astro';
       <h2>Fuera del código</h2>
       <div class="flex flex-wrap gap-x-7 gap-y-8">
         <div class="flex min-w-0 flex-[1_1_260px] flex-col gap-2">
-          <div class="mb-1.5 flex aspect-4/3 items-center justify-center rounded-[20px] bg-panel">
-            <svg role="img" aria-label="7/T, el ícono del sitio" viewBox="0 0 104 104" height="112" width="112" fill="none" stroke="var(--accent)" stroke-width="13" stroke-linecap="round" stroke-linejoin="round"><path d="M13 36C11 25 17 20 27 22C48 25 70 24 92 17"></path><path d="M65 23C62 47 45 62 42 93"></path></svg>
+          <div class="mb-1.5 flex aspect-4/3 items-center justify-center rounded-[20px] bg-[#6a35d0] text-white">
+            <Dj730Logo role="img" aria-label="Logo de DJ730" class="h-auto w-1/2" />
           </div>
           <h3>DJ730</h3>
           <p>También soy DJ. El 730 es «teo» escrito con números, y de ahí sale el ícono de este sitio.</p>
-          <Placeholder><p>Lorem ipsum dolor sit amet, consectetur adipiscing elit.</p></Placeholder>
+          <p>Me gusta la electrónica, y bastante el EDM, pero pongo de todo.</p>
           <p><a href="https://www.youtube.com/@teo730">Mi canal de YouTube</a></p>
         </div>
         <div class="flex min-w-0 flex-[1_1_260px] flex-col gap-2">
-          <Placeholder><div class="mb-1.5 flex aspect-4/3 items-center justify-center rounded-[20px] border-2 border-dashed border-line bg-panel p-4 text-base text-soft">Foto de Kuky</div></Placeholder>
+          <Image src={kuky} alt="Kuky, una perrita color canela con la cara blanca, echada en el pasto con la boca abierta" widths={[330, 660, 1100]} sizes="(min-width: 610px) 326px, 90vw" class="mb-1.5 aspect-4/3 w-full rounded-[20px] object-cover" />
           <h3>Kuky</h3>
           <p>Mi perrita. Salimos todos los días.</p>
         </div>

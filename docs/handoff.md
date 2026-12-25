@@ -19,14 +19,17 @@ El portfolio de teodev.cl pasa a ser el blog personal de Alfredo Saavedra ("Teo"
 - **Portada:** todo en una sola columna, con su foto redonda y completa (sin recortar el cuerpo, como en el portfolio) a la izquierda y la presentación corta al lado, centrada en altura con la foto, como en steipete.me. Letra más chica que en las primeras maquetas. "Sobre mí" empieza igual. Debajo, las publicaciones con título, fecha y algo breve. El texto parte por los temas y deja Accenture en una frase corta al final. Se refina más adelante.
 - **Enlaces:** página aparte, como "Sobre mí", con páginas que valen la pena y también herramientas.
 - **El título viaja:** al tocar un artículo, su título se mueve desde la lista hasta el encabezado del artículo, y de vuelta, para que no se sienta el cambio de página. Ver "Transición entre páginas".
-- **Sobre mí:** solo el trabajo actual, Accenture, sin cargo ni puestos anteriores. En "Fuera del código" cuenta que es DJ (DJ730) y que tiene una perrita con la que sale todos los días, con foto (falta que la mande).
+- **Sobre mí:** solo el trabajo actual, Accenture, sin cargo ni puestos anteriores. En "Fuera del código" cuenta que es DJ (DJ730) y que tiene una perrita con la que sale todos los días, con foto.
 - **Sin aviso de opiniones:** lo sacó por obvio. El pie lleva solo los íconos.
 - **Contacto:** todos con ícono: LinkedIn (`teoisnotdead`, confirmado), GitHub (`teoisnotdead`), X (`@teoisnotdead`) y correo (`hola@teodev.cl`, por ahora; **hay que crearlo antes de publicar**). Sin WhatsApp ni formulario.
 - **Publicaciones:** pueden llevar videos de YouTube e imágenes. Las reales se escriben al final; mientras tanto, contenido de ejemplo.
 - **Buscador:** ícono de lupa en la cabecera y página propia, como en steipete.me.
 - **Cuántos artículos:** los 5 más nuevos en la portada, con un enlace a todos; ahí van por año, de a 10 por página. Lo decidió Claude a pedido suyo.
 - **Proyectos en "Lo que he construido":** Lytra Term y Lytra Notes. Los trackers no, por ser muy de juegos. El repo de Lytra Notes es privado: va sin enlace.
-- **Su perrita se llama Kuky.** La foto la manda al final.
+- **Su perrita se llama Kuky.** Foto en `src/assets/kuky.webp`, recortada y sin datos de ubicación. Toda foto que se suba va sin esos datos.
+- **Primer artículo:** cómo cambió su forma de trabajar con IA en los últimos dos años. Sale de lo que él cuente.
+- **Música:** le gusta la electrónica, bastante el EDM, pero pone de todo.
+- **Logo de DJ730:** `src/assets/dj730.svg`, la versión que dice "DJ", sacada del vector original. En "Sobre mí" va en blanco sobre el morado.
 - **Todo en inglés menos el texto que ve el usuario:** variables, archivos, comentarios, README y direcciones (`/posts/`, `/links/`, `/about/`, `/search/`).
 - **TypeScript 7.** Sin ESLint: su versión para TypeScript todavía no lo soporta, y no lo cree necesario.
 - **No usar Netlify.**
@@ -78,9 +81,9 @@ Se llama View Transitions y es CSS, sin librerías:
 
 ## Falta de Alfredo
 
-- Foto de Kuky.
 - Su historia y en qué está ahora, para "Sobre mí". Hoy es lorem ipsum.
-- Qué música pone, si tiene sets en línea y el archivo original del logo de DJ730.
+- Lo que quiera contar para el primer artículo.
+- Si tiene sets en línea.
 - Si quiere cambiar la lista de Enlaces: hoy tiene Claude Code, Astro y los tres blogs que le gustaron.
 
 ## Reglas
