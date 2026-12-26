@@ -19,19 +19,20 @@ El portfolio de teodev.cl pasa a ser el blog personal de Alfredo Saavedra ("Teo"
 - **Portada:** todo en una sola columna, con su foto redonda y completa (sin recortar el cuerpo, como en el portfolio) a la izquierda y la presentación corta al lado, centrada en altura con la foto, como en steipete.me. Letra más chica que en las primeras maquetas. "Sobre mí" empieza igual. Debajo, las publicaciones con título, fecha y algo breve. El texto parte por los temas y deja Accenture en una frase corta al final. Se refina más adelante.
 - **Enlaces:** página aparte, como "Sobre mí", con páginas que valen la pena y también herramientas.
 - **El título viaja:** al tocar un artículo, su título se mueve desde la lista hasta el encabezado del artículo, y de vuelta, para que no se sienta el cambio de página. Ver "Transición entre páginas".
-- **Sobre mí:** solo el trabajo actual, Accenture, sin cargo ni puestos anteriores. En "Fuera del código" cuenta que es DJ (DJ730) y que tiene una perrita con la que sale todos los días, con foto.
+- **Sobre mí:** el trabajo actual es Accenture, sin cargo ni nombres de empresas anteriores. Su historia (foros, firmas, dos carreras sin terminar, de diseñador a full stack, titulado de Ingeniería en Informática en 2026) sale de lo que contó. En "Fuera del código" cuenta que es DJ (DJ730) y que tiene una perrita con la que sale todos los días, con foto.
 - **Sin aviso de opiniones:** lo sacó por obvio. El pie lleva solo los íconos.
 - **Contacto:** todos con ícono: LinkedIn (`teoisnotdead`, confirmado), GitHub (`teoisnotdead`), X (`@teoisnotdead`) y correo (`hola@teodev.cl`, por ahora; **hay que crearlo antes de publicar**). Sin WhatsApp ni formulario.
-- **Publicaciones:** pueden llevar videos de YouTube e imágenes. Las reales se escriben al final; mientras tanto, contenido de ejemplo.
+- **Publicaciones:** pueden llevar videos de YouTube e imágenes. También GIF, didácticos o de memes. Los artículos de ejemplo ya se borraron.
 - **Buscador:** ícono de lupa en la cabecera y página propia, como en steipete.me.
 - **Cuántos artículos:** los 5 más nuevos en la portada, con un enlace a todos; ahí van por año, de a 10 por página. Lo decidió Claude a pedido suyo.
 - **Proyectos en "Lo que he construido":** Lytra Term y Lytra Notes. Los trackers no, por ser muy de juegos. El repo de Lytra Notes es privado: va sin enlace.
 - **Su perrita se llama Kuky.** Foto en `src/assets/kuky.webp`, recortada y sin datos de ubicación. Toda foto que se suba va sin esos datos.
-- **Primer artículo:** cómo cambió su forma de trabajar con IA en los últimos dos años. Sale de lo que él cuente.
+- **Primer artículo:** cómo cambió su forma de trabajar con IA en los últimos dos años. Aprobado y en el sitio: "Programar con IA se sentía como hacer trampa". Ajustar la fecha al día en que se publique. El primer borrador le pareció robótico: los artículos van como un relato continuo, con sus palabras.
 - **Música:** le gusta la electrónica, bastante el EDM, pero pone de todo.
 - **Logo de DJ730:** `src/assets/dj730.svg`, la versión que dice "DJ", sacada del vector original. En "Sobre mí" va en blanco sobre el morado.
 - **Todo en inglés menos el texto que ve el usuario:** variables, archivos, comentarios, README y direcciones (`/posts/`, `/links/`, `/about/`, `/search/`).
 - **TypeScript 7.** Sin ESLint: su versión para TypeScript todavía no lo soporta, y no lo cree necesario.
+- **Enlaces externos en otra pestaña**, para no sacar a nadie del blog. Lo hace `src/middleware.ts` en todas las páginas y artículos; los internos siguen en la misma.
 - **No usar Netlify.**
 - **Blogs que le gustaron:** steipete.me, maggieappleton.com y leerob.com, sobre todo cómo se presentan. Le gusta lo minimalista.
 
@@ -57,7 +58,6 @@ El portfolio de teodev.cl pasa a ser el blog personal de Alfredo Saavedra ("Teo"
 - Astro 7, Tailwind 4 y TypeScript 7.1, sitio estático, publicaciones en Markdown o MDX (para los videos). pnpm. Se publicará en Vercel.
 - `pnpm check` revisa los tipos también dentro de los `.astro`, con `@astrojs/ts-content-mapper`. Es experimental: `astro check` no funciona con TS 7 y Astro lo va a retirar.
 - El buscador es Pagefind. El índice se crea en `pnpm build`; con `pnpm dev` se usa el último.
-- `src/content/examples/` es relleno: se ve en el PC y en las vistas previas, nunca en producción.
 - `<Placeholder>` envuelve lo que falta escribir. Si queda alguno, la construcción de producción de Vercel falla a propósito.
 - **Dos formatos:** artículos, y la página de Enlaces (`src/data/links.ts`).
 - **Publicar:** Alfredo cuenta la idea, se arma el borrador fuera del repo, lo revisa en su PC y, con su OK, se sube.
@@ -75,16 +75,13 @@ Se llama View Transitions y es CSS, sin librerías:
 ## Lo siguiente, en orden
 
 1. Cambios que pida Alfredo al revisar el sitio en su PC. Subir la rama `blog` solo con su OK.
-2. Textos: refinar la presentación, reemplazar los `<Placeholder>` y escribir los primeros artículos.
+2. Textos: refinar la presentación y escribir más artículos. Ya no queda ningún `<Placeholder>`.
 3. Crear el correo `hola@teodev.cl`.
 4. Publicar en Vercel y mover el dominio, cuyo DNS hoy está en Netlify. Configurar ahí las direcciones con barra final. Antes de subir a `main`, desconectar Netlify: un push podría publicar allá.
 
 ## Falta de Alfredo
 
-- Su historia y en qué está ahora, para "Sobre mí". Hoy es lorem ipsum.
-- Lo que quiera contar para el primer artículo.
-- Si tiene sets en línea.
-- Si quiere cambiar la lista de Enlaces: hoy tiene Claude Code, Astro y los tres blogs que le gustaron.
+- Qué cambiar en la lista de Enlaces (quiere hacerlo, más adelante): hoy tiene Claude Code, Astro y los tres blogs que le gustaron.
 
 ## Reglas
 

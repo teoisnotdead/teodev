@@ -174,8 +174,10 @@
     text-wrap: balance;
   }
   .prose img {
-    width: 100%;
+    display: block;
+    max-width: 100%;
     height: auto;
+    margin-inline: auto;
     border-radius: 16px;
   }
   .prose figcaption {

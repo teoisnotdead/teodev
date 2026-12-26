@@ -13,6 +13,4 @@ const collection = (folder: string) =>
 
 export const collections = {
   posts: collection('posts'),
-  // Filler to see the design. Never in production; delete it once there are real posts.
-  examples: collection('examples'),
 };

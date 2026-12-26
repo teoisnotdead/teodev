@@ -26,7 +26,6 @@ date: 2026-12-31
 El texto, en Markdown.
 ```
 
-With the `.mdx` extension it can include videos: see `src/content/examples/trabajar-con-ia-a-fines-de-2026.mdx`.
+With the `.mdx` extension it can include videos: import `@/components/YouTube.astro` and write `<YouTube id="..." title="..." />`. Images and GIFs go next to the post, with a relative path.
 
-What is in `src/content/examples/` is filler and never reaches production. `<Placeholder>` marks what is still to be
-written: if any is left, the production build stops.
+`<Placeholder>` marks what is still to be written: if any is left, the production build stops.

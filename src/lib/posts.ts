@@ -1,7 +1,6 @@
 import { getCollection, type CollectionEntry } from 'astro:content';
-import { isProduction } from './env.ts';
 
-export type Post = CollectionEntry<'posts'> | CollectionEntry<'examples'>;
+export type Post = CollectionEntry<'posts'>;
 
 export const HOME_LIMIT = 5;
 export const PAGE_SIZE = 10;
@@ -9,8 +8,7 @@ export const PAGE_SIZE = 10;
 /** Every post, newest first. */
 export async function getPosts(): Promise<Post[]> {
   const posts = await getCollection('posts');
-  const examples = isProduction ? [] : await getCollection('examples');
-  return [...posts, ...examples].sort((a, b) => b.data.date.getTime() - a.data.date.getTime());
+  return posts.sort((a, b) => b.data.date.getTime() - a.data.date.getTime());
 }
 
 export const postUrl = (post: Post) => `/posts/${post.id}/`;
