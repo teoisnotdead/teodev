@@ -8,7 +8,7 @@ Este repo es **público**: nada de secretos, notas privadas ni borradores.
 
 El portfolio de teodev.cl pasa a ser el blog personal de Alfredo Saavedra ("Teo"), en primera persona.
 
-**Estado:** diseño aprobado y sitio programado en la rama `blog`, con commit en su PC, **sin push**. `main` sigue siendo el portfolio. Cómo correrlo y cómo escribir un artículo: `README.md`.
+**Estado:** publicado en teodev.cl el 2026-12-25, desde `main`. Netlify publica cada push a `main` y da una vista previa por cada pull request. Cómo correrlo y cómo escribir un artículo: `README.md`.
 
 ## Decidido por Alfredo
 
@@ -27,7 +27,7 @@ El portfolio de teodev.cl pasa a ser el blog personal de Alfredo Saavedra ("Teo"
 - **Cuántos artículos:** los 5 más nuevos en la portada, con un enlace a todos; ahí van por año, de a 10 por página. Lo decidió Claude a pedido suyo.
 - **Proyectos en "Lo que he construido":** Lytra Term y Lytra Notes. Los trackers no, por ser muy de juegos. El repo de Lytra Notes es privado: va sin enlace.
 - **Su perrita se llama Kuky.** Foto en `src/assets/kuky.webp`, recortada y sin datos de ubicación. Toda foto que se suba va sin esos datos.
-- **Primer artículo:** cómo cambió su forma de trabajar con IA en los últimos dos años. Aprobado y en el sitio: "Programar con IA se sentía como hacer trampa". Ajustar la fecha al día en que se publique. El primer borrador le pareció robótico: los artículos van como un relato continuo, con sus palabras.
+- **Primer artículo:** cómo cambió su forma de trabajar con IA en los últimos dos años. Aprobado y en el sitio: "Programar con IA se sentía como hacer trampa". El primer borrador le pareció robótico: los artículos van como un relato continuo, con sus palabras.
 - **Música:** le gusta la electrónica, bastante el EDM, pero pone de todo.
 - **Logo de DJ730:** `src/assets/dj730.svg`, la versión que dice "DJ", sacada del vector original. En "Sobre mí" va en blanco sobre el morado.
 - **Todo en inglés menos el texto que ve el usuario:** variables, archivos, comentarios, README y direcciones (`/posts/`, `/links/`, `/about/`, `/search/`).
@@ -75,9 +75,9 @@ Se llama View Transitions y es CSS, sin librerías:
 
 ## Lo siguiente, en orden
 
-1. Cambios que pida Alfredo al revisar el sitio en su PC. Subir la rama `blog` solo con su OK.
-2. Textos: refinar la presentación y escribir más artículos. Ya no queda ningún `<Placeholder>`.
-3. Publicar en Netlify: subir `blog`, revisar la vista previa y, con su OK, pasarla a `main`. Ojo: un push a `main` publica en teodev.cl.
+1. Escribir más artículos y refinar la presentación de la portada.
+2. Probar en iPhone y Firefox.
+3. Crear `hola@teodev.cl` y volver a mostrar el correo.
 
 ## Falta de Alfredo
 

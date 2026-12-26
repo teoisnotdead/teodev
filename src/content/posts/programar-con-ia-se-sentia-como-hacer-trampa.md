@@ -1,7 +1,7 @@
 ---
 title: Programar con IA se sentía como hacer trampa
 description: Un componente que me podía costar tres días estuvo listo en cinco minutos. Desde ahí, mi trabajo no es el mismo.
-date: 2026-12-26
+date: 2026-12-25
 ---
 
 Hace como un año y medio, en el trabajo, llegué a pensar que estaba haciendo trampa.
