@@ -1,6 +1,14 @@
 [build]
-  command = "next build"
-  publish = ".next"
+  command = "pnpm build"
+  publish = "dist"
 
-[[plugins]]
-  package = "@netlify/plugin-nextjs"
+[build.environment]
+  NODE_VERSION = "24"
+  # The project still has the Next.js plugin of the old portfolio installed.
+  NETLIFY_NEXT_PLUGIN_SKIP = "true"
+
+# File names here change with their content, so browsers can keep them.
+[[headers]]
+  for = "/_astro/*"
+  [headers.values]
+    Cache-Control = "public, max-age=31536000, immutable"

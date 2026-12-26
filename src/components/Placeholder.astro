@@ -1,0 +1,8 @@
+---
+// Marks what is still to be written. The production build stops if any is left.
+import { isProduction } from '@/lib/env.ts';
+
+if (isProduction) throw new Error(`There is placeholder content left in ${Astro.url.pathname}. Replace it before publishing.`);
+---
+
+<slot />

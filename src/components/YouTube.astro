@@ -1,0 +1,30 @@
+---
+interface Props {
+  id: string;
+  title: string;
+}
+const { id, title } = Astro.props;
+---
+
+<a href={`https://www.youtube.com/watch?v=${id}`} data-youtube={id} aria-label={`Reproducir: ${title}`} class="relative flex aspect-video w-full items-center justify-center rounded-2xl bg-[#22232a] text-white no-underline hover:text-white">
+  <svg aria-hidden="true" width="76" height="76" viewBox="0 0 76 76"><circle cx="38" cy="38" r="38" fill="#6a35d0"></circle><path d="M30 24l24 14-24 14z" fill="#ffffff"></path></svg>
+  <span class="absolute top-4 right-5 left-5 text-base leading-normal">{title}</span>
+</a>
+
+<script>
+  // The video loads only when played. Without JavaScript, the link opens YouTube.
+  for (const link of document.querySelectorAll<HTMLAnchorElement>('[data-youtube]')) {
+    link.addEventListener('click', (event) => {
+      if (event.ctrlKey || event.metaKey || event.shiftKey) return;
+      event.preventDefault();
+      const video = document.createElement('iframe');
+      video.src = `https://www.youtube-nocookie.com/embed/${link.dataset['youtube']}?autoplay=1`;
+      video.title = link.querySelector('span')?.textContent ?? 'Video';
+      video.allow = 'autoplay; encrypted-media; picture-in-picture; fullscreen';
+      video.referrerPolicy = 'strict-origin-when-cross-origin';
+      video.className = 'aspect-video w-full rounded-2xl';
+      link.replaceWith(video);
+      video.focus();
+    });
+  }
+</script>

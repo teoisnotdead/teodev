@@ -1,0 +1,71 @@
+---
+import { Image } from 'astro:assets';
+import Dj730Logo from '@/assets/dj730.svg';
+import kuky from '@/assets/kuky.webp';
+import LinkList from '@/components/LinkList.astro';
+import Intro from '@/components/Intro.astro';
+import { projects } from '@/data/projects.ts';
+import { contact } from '@/data/site.ts';
+import Base from '@/layouts/Base.astro';
+---
+
+<Base title="Sobre mí" description="Soy Alfredo Saavedra, o Teo. Desarrollador, DJ y dueño de este blog.">
+  <div class="flex flex-col gap-11">
+    <Intro title="Sobre mí">
+      <p>Soy Alfredo Saavedra. También me vas a encontrar como Teo: de ahí viene teodev. Soy desarrollador y hoy trabajo en Accenture.</p>
+    </Intro>
+
+    <div class="flex flex-col gap-4">
+      <p class="text-pretty">Conocí los computadores como a los 14 años, cuando bajar la demo de Need for Speed: Underground 2 me tomaba unas 17 horas con el internet del teléfono fijo. La primera vez se cortó la luz y tuve que empezar de nuevo.</p>
+      <p class="text-pretty">Con el tiempo descubrí los foros y sus firmas. Partí por el gusto de diseñarlas y de a poco quise entender cómo funcionaba todo, desde Photoshop hasta el HTML y el CSS de los foros.</p>
+      <p class="text-pretty">Estudié dos carreras que nunca terminé: analista programador, y diseño y programación multimedia. Una amiga del instituto me recomendó en una empresa y desde ahí trabajo en TI. Partí como diseñador, después fui front end y hoy soy full stack.</p>
+      <p class="text-pretty">En 2026 terminé Ingeniería en Informática y ya estoy titulado.</p>
+    </div>
+
+    <section class="flex flex-col gap-3">
+      <h2>De qué escribo</h2>
+      <p class="text-pretty">De tecnología en general y, sobre todo, de inteligencia artificial: cómo es trabajar con ella, qué herramientas uso y qué cambió en los últimos años. A veces publico cosas que hice con IA, o páginas y herramientas que encontré y valen la pena.</p>
+    </section>
+
+    <section class="flex flex-col gap-3">
+      <h2>En qué estoy ahora</h2>
+      <p class="text-pretty">Estoy creando mis propias aplicaciones, las que uso a diario. Con IA toma tan poco tiempo hacerlas que estoy súper motivado y tengo varias andando. Uso Claude Code y las escribo en Rust; si llevan interfaz, sumo Tauri 2 con React, que funciona muy bien.</p>
+      <p class="text-pretty">En el trabajo hago front y back, hoy con Angular y Go.</p>
+    </section>
+
+    <LinkList title="Lo que he construido" items={projects} />
+
+    <section class="flex flex-col gap-4">
+      <h2>Fuera del código</h2>
+      <div class="flex flex-wrap gap-x-7 gap-y-8">
+        <div class="flex min-w-0 flex-[1_1_260px] flex-col gap-2">
+          <div class="mb-1.5 flex aspect-4/3 items-center justify-center rounded-[20px] bg-[#6a35d0] text-white">
+            <Dj730Logo role="img" aria-label="Logo de DJ730" class="h-auto w-1/2" />
+          </div>
+          <h3>DJ730</h3>
+          <p>También soy DJ. El 730 es «teo» escrito con números, y de ahí sale el ícono de este sitio.</p>
+          <p>Me gusta la electrónica, y bastante el EDM, pero pongo de todo.</p>
+          <p><a href="https://soundcloud.com/dj730/electro-in-da-house">Electro in da House</a> es el set con el que di mi examen en <a href="https://djschoolscl.cl/">DJ School</a>.</p>
+          <p><a href="https://www.youtube.com/@teo730">Mi canal de YouTube</a></p>
+        </div>
+        <div class="flex min-w-0 flex-[1_1_260px] flex-col gap-2">
+          <Image src={kuky} alt="Kuky, una perrita color canela con la cara blanca, echada en el pasto con la boca abierta" widths={[330, 660, 1100]} sizes="(min-width: 610px) 326px, 90vw" class="mb-1.5 aspect-4/3 w-full rounded-[20px] object-cover" />
+          <h3>Kuky</h3>
+          <p>Mi perrita. Salimos todos los días.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="flex flex-col gap-3">
+      <h2>Dónde encontrarme</h2>
+      <dl class="flex flex-col gap-2">
+        {contact.map(({ network, label, url }) => (
+          <div class="flex gap-4">
+            <dt class="flex-[0_0_88px] text-soft">{network}</dt>
+            <dd class="min-w-0 wrap-anywhere"><a href={url}>{label}</a></dd>
+          </div>
+        ))}
+      </dl>
+    </section>
+  </div>
+</Base>
