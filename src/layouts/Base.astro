@@ -3,6 +3,7 @@ import { Font } from 'astro:assets';
 import Header from '@/components/Header.astro';
 import SocialLinks from '@/components/SocialLinks.astro';
 import { contact, site } from '@/data/site.ts';
+import { imageOrigin } from '@/lib/env.ts';
 import '@/styles/global.css';
 
 interface Props {
@@ -15,7 +16,7 @@ interface Props {
 const { title, description = site.description, published, noindex = false } = Astro.props;
 const fullTitle = title ? `${title} | ${site.name}` : site.title;
 const url = new URL(Astro.url.pathname, Astro.site);
-const image = new URL('/og.png', Astro.site);
+const image = new URL('/og.jpg', imageOrigin);
 
 const home = new URL('/', Astro.site);
 const author = { '@type': 'Person', name: site.name, alternateName: 'Teo', url: home, sameAs: contact.map((item) => item.url) };
@@ -54,9 +55,9 @@ const structuredData = JSON.stringify({ '@context': 'https://schema.org', ...pag
     <meta property="og:description" content={description} />
     <meta property="og:url" content={url} />
     <meta property="og:image" content={image} />
-    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:width" content="630" />
     <meta property="og:image:height" content="630" />
-    <meta property="og:image:alt" content="teo, Alfredo Saavedra. Tecnología, y cómo es trabajar con IA." />
+    <meta property="og:image:alt" content="Alfredo Saavedra, sonriendo" />
     {published && <meta property="article:published_time" content={published.toISOString()} />}
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:creator" content="@teoisnotdead" />

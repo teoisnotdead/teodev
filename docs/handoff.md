@@ -32,9 +32,9 @@ El portfolio de teodev.cl pasa a ser el blog personal de Alfredo Saavedra ("Teo"
 - **Logo de DJ730:** `src/assets/dj730.svg`, la versión que dice "DJ", sacada del vector original. En "Sobre mí" va en blanco sobre el morado.
 - **Todo en inglés menos el texto que ve el usuario:** variables, archivos, comentarios, README y direcciones (`/posts/`, `/links/`, `/about/`, `/search/`).
 - **TypeScript 7.** Sin ESLint: su versión para TypeScript todavía no lo soporta, y no lo cree necesario.
-- **Imagen al compartir** (`public/og.png`): morada, con el 7/T gigante de fondo. La misma en todas las páginas y artículos.
+- **Imagen al compartir** (`public/og.jpg`): solo su foto, cuadrada, como steipete.me. La misma en todas las páginas y artículos. Descartó las moradas con el logo.
 - **Enlaces externos en otra pestaña**, para no sacar a nadie del blog. Lo hace `src/middleware.ts` en todas las páginas y artículos; los internos siguen en la misma.
-- **Se queda en Netlify** (cambió de idea el 2026-12-25; antes era Vercel). El dominio ya está ahí. Configuración en `netlify.toml`.
+- **Se queda en Netlify** (cambió de idea el 2026-12-25; antes era Vercel). El dominio ya está ahí. Configuración en `netlify.toml`, que se salta el complemento de Next.js que quedó instalado en el proyecto de Netlify.
 - **Blogs que le gustaron:** steipete.me, maggieappleton.com y leerob.com, sobre todo cómo se presentan. Le gusta lo minimalista.
 
 ## Logo (elegido)
