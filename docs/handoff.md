@@ -21,7 +21,7 @@ El portfolio de teodev.cl pasa a ser el blog personal de Alfredo Saavedra ("Teo"
 - **El título viaja:** al tocar un artículo, su título se mueve desde la lista hasta el encabezado del artículo, y de vuelta, para que no se sienta el cambio de página. Ver "Transición entre páginas".
 - **Sobre mí:** el trabajo actual es Accenture, sin cargo ni nombres de empresas anteriores. Su historia (foros, firmas, dos carreras sin terminar, de diseñador a full stack, titulado de Ingeniería en Informática en 2026) sale de lo que contó. En "Fuera del código" cuenta que es DJ (DJ730) y que tiene una perrita con la que sale todos los días, con foto.
 - **Sin aviso de opiniones:** lo sacó por obvio. El pie lleva solo los íconos.
-- **Contacto:** todos con ícono: LinkedIn (`teoisnotdead`, confirmado), GitHub (`teoisnotdead`), X (`@teoisnotdead`) y correo (`hola@teodev.cl`, por ahora; **hay que crearlo antes de publicar**). Sin WhatsApp ni formulario.
+- **Contacto:** todos con ícono: LinkedIn (`teoisnotdead`, confirmado), GitHub (`teoisnotdead`), y X (`@teoisnotdead`). Sin WhatsApp ni formulario. El correo se sacó por ahora: agregarlo en `src/data/site.ts`, con su ícono, cuando exista `hola@teodev.cl`.
 - **Publicaciones:** pueden llevar videos de YouTube e imágenes. También GIF, didácticos o de memes. Los artículos de ejemplo ya se borraron.
 - **Buscador:** ícono de lupa en la cabecera y página propia, como en steipete.me.
 - **Cuántos artículos:** los 5 más nuevos en la portada, con un enlace a todos; ahí van por año, de a 10 por página. Lo decidió Claude a pedido suyo.
@@ -76,12 +76,11 @@ Se llama View Transitions y es CSS, sin librerías:
 
 1. Cambios que pida Alfredo al revisar el sitio en su PC. Subir la rama `blog` solo con su OK.
 2. Textos: refinar la presentación y escribir más artículos. Ya no queda ningún `<Placeholder>`.
-3. Crear el correo `hola@teodev.cl`.
-4. Publicar en Vercel y mover el dominio, cuyo DNS hoy está en Netlify. Configurar ahí las direcciones con barra final. Antes de subir a `main`, desconectar Netlify: un push podría publicar allá.
+3. Publicar en Vercel y mover el dominio, cuyo DNS hoy está en Netlify. La barra final de las direcciones ya está en `vercel.json`. Antes de subir a `main`, desconectar Netlify: un push podría publicar allá.
 
 ## Falta de Alfredo
 
-- Qué cambiar en la lista de Enlaces (quiere hacerlo, más adelante): hoy tiene Claude Code, Astro y los tres blogs que le gustaron.
+- Más enlaces, cuando encuentre algo que valga la pena.
 
 ## Reglas
 
