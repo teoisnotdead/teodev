@@ -4,6 +4,8 @@
 
 [build.environment]
   NODE_VERSION = "24"
+  # The project still has the Next.js plugin of the old portfolio installed.
+  NETLIFY_NEXT_PLUGIN_SKIP = "true"
 
 # File names here change with their content, so browsers can keep them.
 [[headers]]
