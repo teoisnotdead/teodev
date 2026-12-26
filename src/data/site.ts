@@ -1,5 +1,6 @@
 export const site = {
   name: 'Alfredo Saavedra',
+  title: 'Alfredo Saavedra | Blog de tecnología e IA',
   description: 'Escribo sobre tecnología, sobre todo de cómo es trabajar con IA.',
 };
 

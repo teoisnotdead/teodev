@@ -32,8 +32,9 @@ El portfolio de teodev.cl pasa a ser el blog personal de Alfredo Saavedra ("Teo"
 - **Logo de DJ730:** `src/assets/dj730.svg`, la versión que dice "DJ", sacada del vector original. En "Sobre mí" va en blanco sobre el morado.
 - **Todo en inglés menos el texto que ve el usuario:** variables, archivos, comentarios, README y direcciones (`/posts/`, `/links/`, `/about/`, `/search/`).
 - **TypeScript 7.** Sin ESLint: su versión para TypeScript todavía no lo soporta, y no lo cree necesario.
+- **Imagen al compartir** (`public/og.png`): morada, con el 7/T gigante de fondo. La misma en todas las páginas y artículos.
 - **Enlaces externos en otra pestaña**, para no sacar a nadie del blog. Lo hace `src/middleware.ts` en todas las páginas y artículos; los internos siguen en la misma.
-- **No usar Netlify.**
+- **Se queda en Netlify** (cambió de idea el 2026-12-25; antes era Vercel). El dominio ya está ahí. Configuración en `netlify.toml`.
 - **Blogs que le gustaron:** steipete.me, maggieappleton.com y leerob.com, sobre todo cómo se presentan. Le gusta lo minimalista.
 
 ## Logo (elegido)
@@ -55,10 +56,10 @@ El portfolio de teodev.cl pasa a ser el blog personal de Alfredo Saavedra ("Teo"
 
 ## Cómo está hecho
 
-- Astro 7, Tailwind 4 y TypeScript 7.1, sitio estático, publicaciones en Markdown o MDX (para los videos). pnpm. Se publicará en Vercel.
+- Astro 7, Tailwind 4 y TypeScript 7.1, sitio estático, publicaciones en Markdown o MDX (para los videos). pnpm. Se publica en Netlify.
 - `pnpm check` revisa los tipos también dentro de los `.astro`, con `@astrojs/ts-content-mapper`. Es experimental: `astro check` no funciona con TS 7 y Astro lo va a retirar.
 - El buscador es Pagefind. El índice se crea en `pnpm build`; con `pnpm dev` se usa el último.
-- `<Placeholder>` envuelve lo que falta escribir. Si queda alguno, la construcción de producción de Vercel falla a propósito.
+- `<Placeholder>` envuelve lo que falta escribir. Si queda alguno, la construcción de producción de Netlify falla a propósito.
 - **Dos formatos:** artículos, y la página de Enlaces (`src/data/links.ts`).
 - **Publicar:** Alfredo cuenta la idea, se arma el borrador fuera del repo, lo revisa en su PC y, con su OK, se sube.
 
@@ -76,7 +77,7 @@ Se llama View Transitions y es CSS, sin librerías:
 
 1. Cambios que pida Alfredo al revisar el sitio en su PC. Subir la rama `blog` solo con su OK.
 2. Textos: refinar la presentación y escribir más artículos. Ya no queda ningún `<Placeholder>`.
-3. Publicar en Vercel y mover el dominio, cuyo DNS hoy está en Netlify. La barra final de las direcciones ya está en `vercel.json`. Antes de subir a `main`, desconectar Netlify: un push podría publicar allá.
+3. Publicar en Netlify: subir `blog`, revisar la vista previa y, con su OK, pasarla a `main`. Ojo: un push a `main` publica en teodev.cl.
 
 ## Falta de Alfredo
 

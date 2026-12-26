@@ -2,7 +2,7 @@
 import { Font } from 'astro:assets';
 import Header from '@/components/Header.astro';
 import SocialLinks from '@/components/SocialLinks.astro';
-import { site } from '@/data/site.ts';
+import { contact, site } from '@/data/site.ts';
 import '@/styles/global.css';
 
 interface Props {
@@ -13,9 +13,16 @@ interface Props {
 }
 
 const { title, description = site.description, published, noindex = false } = Astro.props;
-const fullTitle = title ? `${title} | ${site.name}` : site.name;
+const fullTitle = title ? `${title} | ${site.name}` : site.title;
 const url = new URL(Astro.url.pathname, Astro.site);
 const image = new URL('/og.png', Astro.site);
+
+const home = new URL('/', Astro.site);
+const author = { '@type': 'Person', name: site.name, alternateName: 'Teo', url: home, sameAs: contact.map((item) => item.url) };
+const page = published
+  ? { '@type': 'BlogPosting', headline: title, description, url, image, inLanguage: 'es-CL', datePublished: published, author }
+  : { '@type': 'Blog', name: site.name, description: site.description, url: home, inLanguage: 'es-CL', author };
+const structuredData = JSON.stringify({ '@context': 'https://schema.org', ...page }).replaceAll('<', '\\u003c');
 ---
 
 <!doctype html>
@@ -37,17 +44,23 @@ const image = new URL('/og.png', Astro.site);
     {noindex && <meta name="robots" content="noindex" />}
     <link rel="canonical" href={url} />
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
     <link rel="alternate" type="application/rss+xml" title={site.name} href="/rss.xml" />
     <link rel="sitemap" href="/sitemap-index.xml" />
     <meta property="og:type" content={published ? 'article' : 'website'} />
     <meta property="og:site_name" content={site.name} />
     <meta property="og:locale" content="es_CL" />
-    <meta property="og:title" content={title ?? site.name} />
+    <meta property="og:title" content={title ?? site.title} />
     <meta property="og:description" content={description} />
     <meta property="og:url" content={url} />
     <meta property="og:image" content={image} />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="teo, Alfredo Saavedra. Tecnología, y cómo es trabajar con IA." />
     {published && <meta property="article:published_time" content={published.toISOString()} />}
     <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:creator" content="@teoisnotdead" />
+    <script is:inline type="application/ld+json" set:html={structuredData} />
     <Font cssVariable="--typeface-outfit" preload />
     <Font cssVariable="--typeface-figtree" preload />
     <Font cssVariable="--typeface-mono" />
